@@ -1,0 +1,22 @@
+class DomainError(Exception):
+    """Erreur métier de base. Ne connaît pas HTTP."""
+
+    def __init__(self, message: str) -> None:
+        super().__init__(message)
+        self.message = message
+
+
+class RessourceIntrouvable(DomainError):
+    """L'objet demandé n'existe pas."""
+
+
+class ConflitReservation(DomainError):
+    """L'action viole une règle métier."""
+
+
+class AccesRefuse(DomainError):
+    """L'utilisateur n'a pas le droit de faire cette action."""
+
+
+class EmailDejaUtilise(DomainError):
+    """Un compte existe déjà avec cet email."""

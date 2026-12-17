@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.titre }} — GearShare{% endblock %}
+
+{% block content %}
+<h1>{{ item.titre }}</h1>
+
+{# --- Messages --- #}
+{% if request.query_params.get("reservation") == "ok" %}
+  <p class="alerte alerte-succes">Votre réservation est enregistrée.</p>
+{% endif %}
+{% if request.query_params.get("annulation") == "ok" %}
+  <p class="alerte alerte-succes">La réservation a été annulée.</p>
+{% endif %}
+{% if request.query_params.get("annulation") == "deja" %}
+  <p class="alerte alerte-erreur">Cette réservation est déjà annulée.</p>
+{% endif %}
+{% if request.query_params.get("cloture") == "ok" %}
+  <p class="alerte alerte-succes">La réservation a été clôturée.</p>
+{% endif %}
+{% if request.query_params.get("avis") == "ok" %}
+  <p class="alerte alerte-succes">Votre avis a été publié.</p>
+{% endif %}
+{% if erreurs %}
+  <div class="alerte alerte-erreur">
+    <ul>
+      {% for message in erreurs %}<li>{{ message }}</li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{# --- Infos de l'objet --- #}
+<p>{{ item.description or "Pas de description." }}</p>
+<table>
+  <tr><th>Tarif / jour</th><td>{{ item.tarif_jour }} €</td></tr>
+  <tr><th>Statut</th><td>{{ "Disponible" if item.disponible else "Indisponible" }}</td></tr>
+</table>
+
+{% if reputation is defined and reputation %}
+  {% if reputation.nombre_avis > 0 %}
+    <p>Réputation du prêteur : {{ "%.1f"|format(reputation.note_moyenne) }} / 5 ({{ reputation.nombre_avis }} avis)</p>
+  {% else %}
+    <p>Aucun avis pour ce prêteur.</p>
+  {% endif %}
+{% endif %}
+
+{# --- Réservations --- #}
+<h2>Réservations</h2>
+{% if reservations is none %}
+  <p><a href="/connexion?suivant=/items/{{ item.id }}">Connectez-vous</a> pour voir les réservations.</p>
+{% elif reservations %}
+  <table>
+    <thead><tr><th>Du</th><th>Au</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+      {% for r in reservations %}
+        <tr>
+          <td>{{ r.date_debut }}</td>
+          <td>{{ r.date_fin }}</td>
+          <td>{{ r.statut }}</td>
+          <td>
+            {% if r.statut == "active" %}
+              <form method="post" action="/reservations/{{ r.id }}">
+                <input type="hidden" name="statut" value="annulee">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <button type="submit">Annuler</button>
+              </form>
+              <form method="post" action="/reservations/{{ r.id }}/terminer">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <button type="submit">Clôturer</button>
+              </form>
+            {% elif r.statut == "terminee" %}
+              <form method="post" action="/reservations/{{ r.id }}/avis">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <label for="note-{{ r.id }}">Note (de 1 à 5)</label>
+                <input type="number" id="note-{{ r.id }}" name="note" min="1" max="5" required
+                       value="{{ saisie_avis.note if saisie_avis and saisie_avis.reservation_id == r.id else '' }}">
+                <label for="commentaire-{{ r.id }}">Commentaire (facultatif)</label>
+                <textarea id="commentaire-{{ r.id }}" name="commentaire">{{ saisie_avis.commentaire if saisie_avis and saisie_avis.reservation_id == r.id else '' }}</textarea>
+                <button type="submit">Publier un avis</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>Aucune réservation.</p>
+{% endif %}
+
+{# --- Formulaire de réservation --- #}
+<h2>Réserver</h2>
+<form method="post" action="/items/{{ item.id }}/reservations">
+  <label for="date_debut">Du</label>
+  <input type="date" id="date_debut" name="date_debut" required
+         value="{{ saisie.date_debut if saisie else '' }}">
+  <label for="date_fin">Au</label>
+  <input type="date" id="date_fin" name="date_fin" required
+         value="{{ saisie.date_fin if saisie else '' }}">
+  <button type="submit">Réserver</button>
+</form>
+
+<p><a href="/items">← Retour à la liste</a></p>
+{% endblock %}

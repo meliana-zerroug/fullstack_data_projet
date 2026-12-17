@@ -1,0 +1,86 @@
+from collections.abc import Generator
+from typing import Annotated
+from fastapi import Depends, HTTPException
+from sqlalchemy.orm import Session
+from app.db.session import SessionLocal
+from app.repositories.avis import AvisRepository
+from app.repositories.item import ItemRepository
+from app.services.item import ItemService
+from app.repositories.user import UserRepository
+from app.repositories.reservation import ReservationRepository
+from app.services.avis import AvisService
+from app.services.reservation import ReservationService
+from app.services.auth import AuthService
+import jwt
+from fastapi.security import OAuth2PasswordBearer
+from app.core.security import decode_access_token
+from app.models.user import User
+
+
+def get_db() -> Generator[Session, None, None]:
+    db = SessionLocal()
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
+DbSession = Annotated[Session, Depends(get_db)]
+
+def get_item_service(db: DbSession) -> ItemService:
+    return ItemService(ItemRepository(db), UserRepository(db))
+
+
+ItemServiceDep = Annotated[ItemService, Depends(get_item_service)]
+
+def get_reservation_service(db: DbSession) -> ReservationService:
+    return ReservationService(
+        ReservationRepository(db), ItemRepository(db), UserRepository(db)
+    )
+
+
+ReservationServiceDep = Annotated[ReservationService, Depends(get_reservation_service)]
+
+
+def get_avis_service(db: DbSession) -> AvisService:
+    return AvisService(AvisRepository(db), ReservationRepository(db))
+
+
+AvisServiceDep = Annotated[AvisService, Depends(get_avis_service)]
+
+
+def get_auth_service(db: DbSession) -> AuthService:
+    return AuthService(UserRepository(db))
+
+
+AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
+
+CREDENTIALS_EXCEPTION = HTTPException(
+    status_code=401,
+    detail="Identifiants invalides",
+    headers={"WWW-Authenticate": "Bearer"},
+)
+
+
+def get_current_user(
+    token: Annotated[str, Depends(oauth2_scheme)],
+    db: DbSession,
+) -> User:
+    try:
+        user_id = decode_access_token(token)
+    except (jwt.PyJWTError, KeyError, ValueError):
+        raise CREDENTIALS_EXCEPTION
+
+    user = UserRepository(db).get(user_id)
+    if user is None:
+        raise CREDENTIALS_EXCEPTION
+    return user
+
+
+CurrentUser = Annotated[User, Depends(get_current_user)]
