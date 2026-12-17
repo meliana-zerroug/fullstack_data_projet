@@ -6,6 +6,7 @@
 - **Prompt** : « On va ajouter une feature : chaque utilisateur connecté peut voir son historique,
 c'est-à-dire ce qu'il a emprunté et ce qu'il a prêté. Utilise le skill fiche-feature
 pour rédiger la fiche dans docs/features/historique/fiche.md.»
+
 - **Ce que l'agent a fait** : questions qu'il m'a posé : 
 - Quel besoin concret ou quelle difficulté l'historique doit-il résoudre ?
 
@@ -26,10 +27,10 @@ pour rédiger la fiche dans docs/features/historique/fiche.md.»
 - **Ce que j'ai corrigé** : 
 
   - J'ai rempli la section 7 (une page avec deux sections, les plus récentes
-    d'abord, pas de pagination) : l'agent laisse ces décisions à l'humain.
+    d'abord, pas de pagination).
   - J'ai ajouté les critères AC-01.5 et AC-02.5 sur l'ordre d'affichage, pour
     qu'il soit testé.
-  - J'ai mis « modifier la liste publique des réservations » hors périmètre :
+  - J'ai mis « modifier la liste publique des réservations » hors périmètre,
     la page d'un objet l'utilise, et la changer risquait de la casser.
 
 
