@@ -69,6 +69,11 @@ AC-02.3  Given je ne suis pas connecté
 AC-02.4  Given je suis connecté
          When je consulte mon historique de prêts
          Then aucune réservation portant sur l'objet d'un autre prêteur n'est affichée
+
+AC-02.5  Given je suis connecté et plusieurs réservations concernent mes objets
+         When je consulte mon historique de prêts
+         Then les réservations sont affichées de la plus récente à la plus ancienne
+         
 ```
 
 ## 5. Hors périmètre
