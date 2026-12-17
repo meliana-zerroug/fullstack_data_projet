@@ -16,18 +16,20 @@ pour rédiger la fiche dans docs/features/historique/fiche.md.»
 - Quelles fonctionnalités ou données sont explicitement exclues de cette feature ?
 
 
+- **Ce qu'il a bien fait** :
 
-- **Ce que j'ai corrigé** : il avait oublié le cas « pas connecté » ; je lui ai demandé
-  de l'ajouter.
+  - Il a repéré tout seul que la route actuelle GET /reservations est publique
+    (n'importe qui peut lister toutes les réservations), et il l'a signalé comme
+    risque de sécurité.
+  - Il a ajouté un critère pour l'historique vide, que je n'avais pas demandé.
 
-### Plan
-- **Prompt** : …
-- **Ce que j'ai corrigé** : …
+- **Ce que j'ai corrigé** : 
 
-### Implémentation
-- **Étape 1** : prompt, problème rencontré, correction.
-- **Étape 2** : …
+  - J'ai rempli la section 7 (une page avec deux sections, les plus récentes
+    d'abord, pas de pagination) : l'agent laisse ces décisions à l'humain.
+  - J'ai ajouté les critères AC-01.5 et AC-02.5 sur l'ordre d'affichage, pour
+    qu'il soit testé.
+  - J'ai mis « modifier la liste publique des réservations » hors périmètre :
+    la page d'un objet l'utilise, et la changer risquait de la casser.
 
-### Revue
-- **Défauts trouvés par le relecteur** : …
-- **Ce qu'il a affirmé à tort** : …
+
