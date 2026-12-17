@@ -22,7 +22,8 @@ pour rédiger la fiche dans docs/features/historique/fiche.md.»
   - Il a repéré tout seul que la route actuelle GET /reservations est publique
     (n'importe qui peut lister toutes les réservations), et il l'a signalé comme
     risque de sécurité.
-  - Il a ajouté un critère pour l'historique vide, que je n'avais pas demandé.
+   - Il a pensé de lui-même au cas de l'historique vide : il l'a proposé dans
+    ses questions, puis en a fait un critère (AC-01.2 et AC-02.2).
 
 - **Ce que j'ai corrigé** : 
 
@@ -33,4 +34,25 @@ pour rédiger la fiche dans docs/features/historique/fiche.md.»
   - J'ai mis « modifier la liste publique des réservations » hors périmètre,
     la page d'un objet l'utilise, et la changer risquait de la casser.
 
+### **Plan** : 
 
+-  **Prompt**  : Rédige le plan d'implémentation de la fiche docs/features/historique/fiche.md,
+    en suivant le template docs/templates/plan-implementation.md.
+
+- **Ce que l'agent a bien fait** :
+  - Il a déclaré la route GET /reservations/historique avant la route
+    /{reservation_id}. Sinon, FastAPI aurait pris « historique » pour un numéro
+    de réservation et répondu 422.
+  - Il a prévu une jointure avec les objets pour charger les titres, ce qui évite
+    le problème N+1.
+  - aucun identifiant d'utilisateur n'est accepté dans la requête.
+  - Il a respecté le hors périmètre, la route publique GET /reservations
+    n'est pas modifiée.
+
+- **Ce que j'ai corrigé** :
+  - Les tests d'isolation (AC-01.4 et AC-02.4) testaient seulement la requête SQL
+    du repository. Je les ai déplacés au niveau de l'API (étape 2), une erreur dans le service
+    ou la route peut ne pas être détectée si une règle de sécurité est mal testée. 
+  - J'ai passé le statut du plan à « validé ».
+  - Comme le planificateur ne peut pas écrire de fichier, j'ai créé plan.md
+    moi-même, en copiant le plan.
