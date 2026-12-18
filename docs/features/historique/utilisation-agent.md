@@ -117,3 +117,23 @@ api_client, pas de |safe dans les templates. "
   - Seulement les 4 fichiers du plan ; lien « Historique » visible uniquement
     quand on est connecté.
   - Redirection vers la connexion sans jeton, et aussi avec un jeton invalide.
+
+### Revue
+
+- **Prompt** : « Relis la branche feature/historique par rapport à main, avec la
+  fiche docs/features/historique/fiche.md et le plan
+  docs/features/historique/plan.md. »
+
+- **Résultat** : un seul défaut signalé. Tous les autres points de sa checklist
+  (API, tests, base, couches, sécurité) sans défaut. 85 tests passés, 0 échoué.
+
+- **Défaut écarté** :
+  - Il a signalé que utilisation-agent.md n'était pas prévu dans le plan.
+    Mais ce fichier est le journal de mon usage de l'agent.
+
+- **Ce que le relecteur n'a pas vu** :
+  - Sa checklist ne vérifie pas l'affichage. Il n'a pas relevé que les dates
+    s'affichent au format 2027-05-01 et le statut sans accent (« annulee »).
+
+  - Décision : corrigé. J'ai demandé à l'agent d'afficher les dates au format
+    jj/mm/aaaa et le statut avec une majuscule et un accent dans historique.html.
