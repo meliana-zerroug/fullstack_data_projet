@@ -105,3 +105,15 @@ Lance ensuite les tests avec : docker compose run --rm backend pytest"
     mis à jour, pytest -k historique lance exactement les 10 tests de la feature.
   - Résultat : 85 passed ; la route répond 401 sans connexion.
 
+#### Etape 3
+
+- **Prompt** : " Implémente uniquement l'étape 3 du plan docs/features/historique/plan.md.
+Ne touche à aucun fichier qui n'est pas listé dans cette étape.
+Respecte les conventions de AGENTS.md, le jeton est passé en paramètre à
+api_client, pas de |safe dans les templates. "
+
+- **Ce que l'agent a bien fait** :
+
+  - Seulement les 4 fichiers du plan ; lien « Historique » visible uniquement
+    quand on est connecté.
+  - Redirection vers la connexion sans jeton, et aussi avec un jeton invalide.

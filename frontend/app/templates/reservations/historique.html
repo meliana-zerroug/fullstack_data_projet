@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Historique — GearShare{% endblock %}
+
+{% block content %}
+<h1>Historique</h1>
+
+<section>
+  <h2>Mes emprunts</h2>
+  {% if historique.emprunts %}
+    <table>
+      <thead>
+        <tr><th>Objet</th><th>Du</th><th>Au</th><th>Statut</th></tr>
+      </thead>
+      <tbody>
+        {% for emprunt in historique.emprunts %}
+          <tr>
+            <td>{{ emprunt.item.titre }}</td>
+            <td>{{ emprunt.date_debut }}</td>
+            <td>{{ emprunt.date_fin }}</td>
+            <td>{{ emprunt.statut }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Aucun emprunt</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Mes prêts</h2>
+  {% if historique.prets %}
+    <table>
+      <thead>
+        <tr><th>Objet</th><th>Du</th><th>Au</th><th>Statut</th></tr>
+      </thead>
+      <tbody>
+        {% for pret in historique.prets %}
+          <tr>
+            <td>{{ pret.item.titre }}</td>
+            <td>{{ pret.date_debut }}</td>
+            <td>{{ pret.date_fin }}</td>
+            <td>{{ pret.statut }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Aucun prêt</p>
+  {% endif %}
+</section>
+{% endblock %}

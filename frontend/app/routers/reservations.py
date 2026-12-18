@@ -125,3 +125,14 @@ def publier_avis(
             },
         )
     return RedirectResponse(f"/items/{item_id}?avis=ok", status_code=303)
+
+
+@router.get("/historique")
+def historique_page(request: Request, token: Token) -> Response:
+    if not token:
+        return RedirectResponse("/connexion?suivant=/historique", status_code=303)
+
+    historique = api_client.get_history(token)
+    return templates.TemplateResponse(
+        request, "reservations/historique.html", {"historique": historique}
+    )
