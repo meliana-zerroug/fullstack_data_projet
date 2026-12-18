@@ -90,3 +90,24 @@ Lance ensuite les tests avec : docker compose run --rm backend pytest "
 - **Vérification** : appels à l'API avec un prix négatif, un texte,
   un minimum supérieur au maximum et trop de décimales résultat tous sont refusés en 422.
 
+#### Étape 3 
+
+- **Prompt** : « Implémente uniquement l'étape 3 du plan
+  docs/features/filtre-prix/plan.md. Ne touche à aucun fichier qui n'est pas
+  listé dans cette étape. Respecte les conventions de AGENTS.md, formulaire en
+  GET, pas de |safe dans les templates. »
+
+- **Ce que l'agent a bien fait** :
+  - Formulaire en GET -> les critères sont dans l'adresse, comme décidé dans la
+    fiche.
+  - Les valeurs saisies restent dans les champs, même en cas d'erreur.
+  - Message « Aucun objet ne correspond à ces critères » bien différent de
+    « Aucun objet pour le moment ».
+  - Les champs laissés vides sont ignorés au lieu de générer une erreur.
+
+- **Ce que j'ai corrigé** :
+  - Pour un prix négatif ou un texte, la page affichait le message brut de l'API,
+    en anglais (« Input should be a valid decimal ») donc j'ai fait afficher un message en français.
+
+- **Dans le navigateur** : 7 cas testés (sans filtre, maximum, minimum
+  sans résultat, champs vides, prix négatif, texte, minimum > maximum).
