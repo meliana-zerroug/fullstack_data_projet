@@ -1,11 +1,15 @@
 from datetime import date
+from decimal import Decimal
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy.orm import Session
 
 from app.models.item import Item
 from app.models.reservation import Reservation
 from app.models.user import User
+from app.repositories.reservation import ReservationRepository
+from app.schemas.reservation import HistoriqueReservationRead
 
 
 def corps(item: Item) -> dict:
@@ -122,3 +126,116 @@ def test_ac_01_5_reservation_absente_ne_modifie_aucune_donnee(
 
     assert response.status_code == 404
     assert reservation_de_bob.statut == "active"
+
+
+def test_repo_emprunts_exclut_autres_emprunteurs(
+    db: Session,
+    bob: User,
+    carol: User,
+    item_velo: Item,
+    reservation_de_bob: Reservation,
+) -> None:
+    autre_reservation = Reservation(
+        item_id=item_velo.id,
+        borrower_id=carol.id,
+        date_debut=date(2027, 4, 1),
+        date_fin=date(2027, 4, 3),
+    )
+    db.add(autre_reservation)
+    db.flush()
+
+    emprunts = ReservationRepository(db).list_by_borrower(bob.id)
+
+    assert [reservation.id for reservation in emprunts] == [reservation_de_bob.id]
+    historique = HistoriqueReservationRead.model_validate(emprunts[0])
+    assert historique.item.titre == item_velo.titre
+
+
+def test_ac_01_5_historique_emprunts_est_trie_du_plus_recent(
+    db: Session, bob: User, item_velo: Item, reservation_de_bob: Reservation
+) -> None:
+    emprunt_recent = Reservation(
+        item_id=item_velo.id,
+        borrower_id=bob.id,
+        date_debut=date(2027, 4, 1),
+        date_fin=date(2027, 4, 3),
+    )
+    emprunt_meme_date = Reservation(
+        item_id=item_velo.id,
+        borrower_id=bob.id,
+        date_debut=date(2027, 4, 1),
+        date_fin=date(2027, 4, 4),
+        statut="annulee",
+    )
+    db.add_all([emprunt_recent, emprunt_meme_date])
+    db.flush()
+
+    emprunts = ReservationRepository(db).list_by_borrower(bob.id)
+
+    assert [reservation.id for reservation in emprunts] == [
+        emprunt_meme_date.id,
+        emprunt_recent.id,
+        reservation_de_bob.id,
+    ]
+
+
+def test_repo_prets_exclut_autres_proprietaires(
+    db: Session,
+    alice: User,
+    carol: User,
+    bob: User,
+    item_velo: Item,
+    reservation_de_bob: Reservation,
+) -> None:
+    item_de_carol = Item(
+        owner_id=carol.id,
+        titre="Tente",
+        tarif_jour=Decimal("8.50"),
+    )
+    db.add(item_de_carol)
+    db.flush()
+    reservation_autre_proprietaire = Reservation(
+        item_id=item_de_carol.id,
+        borrower_id=bob.id,
+        date_debut=date(2027, 4, 1),
+        date_fin=date(2027, 4, 3),
+    )
+    db.add(reservation_autre_proprietaire)
+    db.flush()
+
+    prets = ReservationRepository(db).list_by_owner(alice.id)
+
+    assert [reservation.id for reservation in prets] == [reservation_de_bob.id]
+    assert prets[0].item.titre == item_velo.titre
+
+
+def test_ac_02_5_historique_prets_est_trie_du_plus_recent(
+    db: Session,
+    alice: User,
+    carol: User,
+    item_velo: Item,
+    reservation_de_bob: Reservation,
+) -> None:
+    pret_recent = Reservation(
+        item_id=item_velo.id,
+        borrower_id=carol.id,
+        date_debut=date(2027, 4, 1),
+        date_fin=date(2027, 4, 3),
+    )
+    pret_meme_date = Reservation(
+        item_id=item_velo.id,
+        borrower_id=carol.id,
+        date_debut=date(2027, 4, 1),
+        date_fin=date(2027, 4, 4),
+        statut="annulee",
+    )
+    db.add_all([pret_recent, pret_meme_date])
+    db.flush()
+
+    prets = ReservationRepository(db).list_by_owner(alice.id)
+
+    assert [reservation.id for reservation in prets] == [
+        pret_meme_date.id,
+        pret_recent.id,
+        reservation_de_bob.id,
+    ]

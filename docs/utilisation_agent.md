@@ -56,3 +56,8 @@ pour rédiger la fiche dans docs/features/historique/fiche.md.»
   - J'ai passé le statut du plan à « validé ».
   - Comme le planificateur ne peut pas écrire de fichier, j'ai créé plan.md
     moi-même, en copiant le plan.
+
+### Implémentation
+
+### Etape 1
+
