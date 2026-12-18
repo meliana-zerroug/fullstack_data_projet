@@ -33,12 +33,17 @@ pour rédiger la fiche dans docs/features/filtre-prix/fiche.md."
 
 ### Plan : 
 
--  **Prompt**  : 
-
-- **Ce que l'agent a bien fait** :
-
+-  **Prompt**  : " Rédige le plan d'implémentation de la fiche docs/features/filtre-prix/fiche.md,
+en suivant le template docs/templates/plan-implementation.md.
+Nomme les tests test_filtre_prix_ac_<story>_<critère>_<description>. " 
 
 - **Ce que j'ai corrigé** :
+
+  - Le plan prévoyait des tests automatiques du frontend (frontend/tests, avec
+    unittest).Cependant le projet n'a aucune infrastructure de tests frontend, et le
+    conteneur ne reçoit que le dossier app donc la commande de vérification n'aurait
+    rien trouvé. J'ai remplacé ces tests par la recette manuelle, comme pour
+    l'historique.
 
 
 ### Implémentation
