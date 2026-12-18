@@ -1,6 +1,6 @@
-# Journal d'utilisation de l'agent
+# Journal d'utilisation de l'agent 
 
-## Feature historique (Meliana)
+## Feature historique 
 
 ### Fiche
 - **Prompt** : « On va ajouter une feature : chaque utilisateur connecté peut voir son historique,
@@ -34,7 +34,7 @@ pour rédiger la fiche dans docs/features/historique/fiche.md.»
   - J'ai mis « modifier la liste publique des réservations » hors périmètre,
     la page d'un objet l'utilise, et la changer risquait de la casser.
 
-### **Plan** : 
+### Plan : 
 
 -  **Prompt**  : Rédige le plan d'implémentation de la fiche docs/features/historique/fiche.md,
     en suivant le template docs/templates/plan-implementation.md.
@@ -59,5 +59,31 @@ pour rédiger la fiche dans docs/features/historique/fiche.md.»
 
 ### Implémentation
 
-### Etape 1
+#### Etape 1
 
+- **Prompt** : « Implémente uniquement l'étape 1 du plan
+  docs/features/historique/plan.md. Ne touche à aucun fichier qui n'est pas listé
+  dans cette étape. Lance ensuite les tests avec :
+  docker compose run --rm backend pytest »
+
+- **Ce que l'agent a bien fait** :
+  - Il n'a modifié que les 3 fichiers prévus par le plan.
+  - Il a chargé les titres des objets avec une jointure,
+    donc en une seule requête, sans problème de N+1.
+  - Il a ajouté un second critère de tri (l'id) pour départager deux réservations
+    qui commencent le même jour.
+  - Les tests passaient ->  79 passed.
+
+
+- **Ce que j'ai corrigé** :
+  - Il avait nommé deux tests de repository test_ac_01_4 et test_ac_02_4, alors
+    que le plan réserve ces noms aux tests API de l'étape 2. Deux fonctions avec
+    le même nom dans un fichier Python, la deuxième remplace la première sans
+    erreur, et un test aurait disparu. Je les ai fait renommer.
+  - Dans les tests de tri, il créait deux réservations actives du même objet qui
+    se chevauchent, ce que l'application interdit. Le test passait car il écrit
+    directement en base. Je lui ai fait mettre l'une d'elles au statut « annulee ».
+  - En relisant, j'ai remarqué que les numéros AC de l'historique
+    sont les mêmes que ceux de la feature avis, dans le même fichier de tests.
+    Les tests ne sont pas perdus, car les noms complets diffèrent, mais c'est ambigu -> 
+    pytest -k ac_01_5 lance un test de chaque feature.Je les renomme donc à l'étape 2.
