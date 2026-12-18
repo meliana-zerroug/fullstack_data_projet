@@ -1,18 +1,18 @@
-# Journal d'utilisation de l'agent 
+# Journal d'utilisation de l'agent
 
-## Feature filtre-prix 
+## Feature filtre-prix
 
 ### Fiche
 - **Prompt** : "On va ajouter une feature : sur la liste des objets, un visiteur peut filtrer
 par prix (tarif par jour minimum et/ou maximum). Utilise le skill fiche-feature
 pour rédiger la fiche dans docs/features/filtre-prix/fiche.md."
 
-- **Ce que l'agent a fait** : D'abord il m'a posé 4 questions auxquelles j'ai répondu. Ensuite il a rédigé la fiche 
+- **Ce que l'agent a fait** : D'abord il m'a posé 4 questions auxquelles j'ai répondu. Ensuite il a rédigé la fiche
 
 
 - **Ce qu'il a bien fait** :
 
-  - Il a précisé que les bornes sont incluses 
+  - Il a précisé que les bornes sont incluses
   - Il a distingué « aucun objet ne correspond aux critères » d'un catalogue vide
     (AC-01.5).
   - Il a pensé au visiteur non connecté, le filtre doit rester public.
@@ -20,7 +20,7 @@ pour rédiger la fiche dans docs/features/filtre-prix/fiche.md."
     que les 20 premiers objets.
 
 
-- **Ce que j'ai corrigé** : 
+- **Ce que j'ai corrigé** :
 
   - AC-01.6 mélangeait trois refus. Je l'ai séparé en trois critères (AC-01.6 à
     AC-01.8) pour avoir un test par refus.
@@ -29,13 +29,13 @@ pour rédiger la fiche dans docs/features/filtre-prix/fiche.md."
     lui-même signalé dans la section 6.1, mais l'avait gardée. Je l'ai remplacée
     par une métrique mesurable -> le temps pour trouver un objet sous un budget,
     avec des utilisateurs de test.
-  - J'ai rempli la section 7. 
+  - J'ai rempli la section 7.
 
-### Plan : 
+### Plan :
 
 -  **Prompt**  : " Rédige le plan d'implémentation de la fiche docs/features/filtre-prix/fiche.md,
 en suivant le template docs/templates/plan-implementation.md.
-Nomme les tests test_filtre_prix_ac_<story>_<critère>_<description>. " 
+Nomme les tests test_filtre_prix_ac_<story>_<critère>_<description>. "
 
 - **Ce que j'ai corrigé** :
 
@@ -90,7 +90,7 @@ Lance ensuite les tests avec : docker compose run --rm backend pytest "
 - **Vérification** : appels à l'API avec un prix négatif, un texte,
   un minimum supérieur au maximum et trop de décimales résultat tous sont refusés en 422.
 
-#### Étape 3 
+#### Étape 3
 
 - **Prompt** : « Implémente uniquement l'étape 3 du plan
   docs/features/filtre-prix/plan.md. Ne touche à aucun fichier qui n'est pas
@@ -111,3 +111,26 @@ Lance ensuite les tests avec : docker compose run --rm backend pytest "
 
 - **Dans le navigateur** : 7 cas testés (sans filtre, maximum, minimum
   sans résultat, champs vides, prix négatif, texte, minimum > maximum).
+
+  ### Revue
+
+- **Prompt** : « Relis la branche feature/filtre-prix par rapport à main, avec la
+  fiche docs/features/filtre-prix/fiche.md et le plan
+  docs/features/filtre-prix/plan.md. »
+
+- **Résultat** : 3 défauts signalés, tous sur la documentation. 84 tests passés.
+
+- **Défauts écartés** :
+  - « utilisation-agent.md hors du plan » c'est voulu.
+  - « Espaces en fin de ligne dans plan.md », ce sont les deux espaces de la
+    ligne 3, qui créent volontairement un retour à la ligne en Markdown (ils
+    viennent du template). Les retirer aurait collé « Fiche » et « Statut ».
+    Le relecteur s'est trompé.
+
+- **Défaut corrigé** :
+  - Espaces inutiles en fin de ligne dans ce journal.
+
+- **Ce que le relecteur n'a pas pu voir** :
+  - Les messages d'erreur de la page étaient en anglais (« Input should be a
+    valid decimal »). Je l'avais repéré et corrigé à l'étape 3, en testant la
+    page dans le navigateur. Sa checklist ne vérifie pas l'affichage.
