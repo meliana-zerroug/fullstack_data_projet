@@ -2,7 +2,12 @@ from fastapi import APIRouter, Depends, Path, Query
 
 from app.api.deps import CurrentUser, ReservationServiceDep, get_current_user
 from app.models.reservation import Reservation
-from app.schemas.reservation import ReservationCreate, ReservationRead, ReservationUpdate
+from app.schemas.reservation import (
+    HistoriqueRead,
+    ReservationCreate,
+    ReservationRead,
+    ReservationUpdate,
+)
 
 router = APIRouter(
     prefix="/reservations",
@@ -26,6 +31,13 @@ def list_reservations(
     limit: int = Query(default=20, ge=1, le=100),
 ) -> list[Reservation]:
     return service.lister(item_id=item_id, skip=skip, limit=limit)
+
+
+@router.get("/historique", response_model=HistoriqueRead)
+def get_reservation_history(
+    current_user: CurrentUser, service: ReservationServiceDep
+) -> HistoriqueRead:
+    return service.obtenir_historique(current_user.id)
 
 
 @router.get("/{reservation_id}", response_model=ReservationRead)

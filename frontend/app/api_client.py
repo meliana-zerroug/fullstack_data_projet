@@ -74,6 +74,9 @@ class ApiClient:
     def list_reservations(self, token: str | None, item_id: int) -> list[dict[str, Any]]:
         return self._send("GET", "/reservations", token=token, params={"item_id": item_id})
 
+    def get_history(self, token: str | None) -> dict[str, Any]:
+        return self._send("GET", "/reservations/historique", token=token)
+
     def create_reservation(
         self, token: str | None, item_id: int, date_debut: date, date_fin: date
     ) -> dict[str, Any]:
