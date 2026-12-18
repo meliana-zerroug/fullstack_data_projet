@@ -57,8 +57,18 @@ class ApiClient:
         )
 
 
-    def list_items(self, limit: int = 20) -> list[dict[str, Any]]:
-        return self._send("GET", "/items", params={"limit": limit})
+    def list_items(
+        self,
+        limit: int = 20,
+        tarif_min: str | None = None,
+        tarif_max: str | None = None,
+    ) -> list[dict[str, Any]]:
+        params: dict[str, Any] = {"limit": limit}
+        if tarif_min is not None:
+            params["tarif_min"] = tarif_min
+        if tarif_max is not None:
+            params["tarif_max"] = tarif_max
+        return self._send("GET", "/items", params=params)
 
     def get_item(self, item_id: int) -> dict[str, Any]:
         return self._send("GET", f"/items/{item_id}")
