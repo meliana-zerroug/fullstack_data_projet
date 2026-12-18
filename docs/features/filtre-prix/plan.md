@@ -52,10 +52,10 @@
   - Transmettre les paramètres au service.
   - Vérifier que la route reste accessible sans authentification et conserve les filtres et la pagination déjà disponibles.
 - **Tests à écrire** :
-  - `test_filtre_prix_ac_us01_06_borne_negative_refusee` : une borne négative donne une erreur 422 explicite.
-  - `test_filtre_prix_ac_us01_07_borne_non_numerique_refusee` : une valeur non numérique donne une erreur 422 explicite.
-  - `test_filtre_prix_ac_us01_08_minimum_superieur_maximum_refuse` : un minimum supérieur au maximum donne une erreur 422 explicite.
-  - `test_filtre_prix_ac_us01_09_api_filtre_public_sans_connexion` : un visiteur anonyme reçoit les objets correspondant aux critères.
+  - `test_filtre_prix_ac_01_6_borne_negative_ou_trop_precise_refusee` : une borne négative ou avec plus de deux décimales donne une erreur 422 explicite.
+  - `test_filtre_prix_ac_01_7_borne_non_numerique_refusee` : une valeur non numérique donne une erreur 422 explicite.
+  - `test_filtre_prix_ac_01_8_minimum_superieur_au_maximum_refuse` : un minimum supérieur au maximum donne une erreur 422 explicite.
+  - `test_filtre_prix_ac_01_9_api_filtre_public_sans_connexion` : un visiteur anonyme reçoit les objets correspondant aux critères.
 - **Critères couverts** : AC-01.6 à AC-01.9.
 - **Vérification** : `docker compose run --rm backend pytest tests/test_filtre_prix.py`
 
@@ -88,10 +88,10 @@
 | AC-01.3 | `test_filtre_prix_ac_01_3_maximum_seul` | 1 |
 | AC-01.4 | `test_filtre_prix_ac_01_4_sans_borne` | 1 |
 | AC-01.5 | Recette manuelle, point 6 | 3 |
-| AC-01.6 | `test_filtre_prix_ac_us01_06_borne_negative_refusee` | 2 |
-| AC-01.7 | `test_filtre_prix_ac_us01_07_borne_non_numerique_refusee` | 2,  |
-| AC-01.8 | `test_filtre_prix_ac_us01_08_minimum_superieur_maximum_refuse`| 2 |
-| AC-01.9 | `test_filtre_prix_ac_us01_09_api_filtre_public_sans_connexion`, `test_filtre_prix_ac_us01_09_page_filtre_sans_connexion` | 2, 3 |
+| AC-01.6 | `test_filtre_prix_ac_01_6_borne_negative_ou_trop_precise_refusee` | 2 |
+| AC-01.7 | `test_filtre_prix_ac_01_7_borne_non_numerique_refusee` | 2 |
+| AC-01.8 | `test_filtre_prix_ac_01_8_minimum_superieur_au_maximum_refuse` | 2 |
+| AC-01.9 | `test_filtre_prix_ac_01_9_api_filtre_public_sans_connexion` | 2 |
 
 ## 5. Migration et retour arrière
 

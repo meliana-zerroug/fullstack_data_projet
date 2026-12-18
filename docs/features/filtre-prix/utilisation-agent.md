@@ -71,3 +71,22 @@ Lance ensuite les tests avec : docker compose run --rm backend pytest "
     les lignes AC-01.6 à AC-01.9 gardent l'ancien format, et il restait des
     traces de ma correction du plan (tests frontend retirés). Ce sera corriger à
     l'étape 2.
+
+#### Etape 2
+
+- **Prompt** : " Implémente uniquement l'étape 2 du plan docs/features/filtre-prix/plan.md.
+Ne touche à aucun fichier qui n'est pas listé dans cette étape.
+Nomme les tests test_filtre_prix_ac_01_<critère>_<description>.
+Dans le tableau de traçabilité du plan, mets à jour les lignes AC-01.6 à AC-01.9,
+un seul test API par critère, étape 2, avec les nouveaux noms.
+Lance ensuite les tests avec : docker compose run --rm backend pytest "
+
+- **Ce que l'agent a bien fait** :
+  - Il a testé le refus de plus de deux décimales.
+  - Le test AC-01.9 combine le filtre prix avec la recherche, la disponibilité
+    et la pagination.
+  - Tableau de traçabilité corrigé. 84 tests passés.
+
+- **Vérification** : appels à l'API avec un prix négatif, un texte,
+  un minimum supérieur au maximum et trop de décimales résultat tous sont refusés en 422.
+
