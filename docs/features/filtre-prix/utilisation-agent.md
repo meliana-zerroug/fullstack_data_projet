@@ -50,10 +50,24 @@ Nomme les tests test_filtre_prix_ac_<story>_<critère>_<description>. "
 
 #### Etape 1
 
-- **Prompt** : 
+- **Prompt** : "Implémente uniquement l'étape 1 du plan docs/features/filtre-prix/plan.md.
+Ne touche à aucun fichier qui n'est pas listé dans cette étape.
+Nomme les tests test_filtre_prix_ac_01_<critère>_<description>.
+Mets aussi à jour les noms des tests dans le tableau de traçabilité du plan.
+Lance ensuite les tests avec : docker compose run --rm backend pytest "
 
 - **Ce que l'agent a bien fait** :
 
+  - Seulement les fichiers prévus par le plan.
+  - Filtre appliqué avant la pagination, avec un test pour le prouver.
+  - Refus « minimum > maximum » placé dans le service, avec une exception
+    métier traduite en 422 par main.py, comme les autres erreurs du projet.
+  - Tests nommés test_filtre_prix_ac_01_... comme demandé. 80 tests passés.
 
 
-- **Ce que j'ai corrigé** :
+- **A faire attention** :
+
+- Il n'a renommé dans le tableau de traçabilité que les tests de l'étape 1 ->
+    les lignes AC-01.6 à AC-01.9 gardent l'ancien format, et il restait des
+    traces de ma correction du plan (tests frontend retirés). Ce sera corriger à
+    l'étape 2.

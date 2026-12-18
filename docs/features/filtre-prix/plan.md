@@ -33,11 +33,11 @@
   - Lever une exception métier si le minimum dépasse le maximum et la traduire en HTTP 422.
   - Ne pas modifier le résultat d’une liste sans bornes.
 - **Tests à écrire** :
-  - `test_filtre_prix_ac_us01_01_bornes_inclusives` : les tarifs égaux aux bornes sont inclus.
-  - `test_filtre_prix_ac_us01_01_filtre_avant_pagination` : le filtre est appliqué avant le découpage des résultats.
-  - `test_filtre_prix_ac_us01_02_minimum_seul` : seuls les tarifs supérieurs ou égaux au minimum restent.
-  - `test_filtre_prix_ac_us01_03_maximum_seul` : seuls les tarifs inférieurs ou égaux au maximum restent.
-  - `test_filtre_prix_ac_us01_04_sans_borne` : sans bornes, la liste n’est pas restreinte par le prix.
+  - `test_filtre_prix_ac_01_1_bornes_inclusives` : les tarifs égaux aux bornes sont inclus.
+  - `test_filtre_prix_ac_01_1_filtre_avant_pagination` : le filtre est appliqué avant le découpage des résultats.
+  - `test_filtre_prix_ac_01_2_minimum_seul` : seuls les tarifs supérieurs ou égaux au minimum restent.
+  - `test_filtre_prix_ac_01_3_maximum_seul` : seuls les tarifs inférieurs ou égaux au maximum restent.
+  - `test_filtre_prix_ac_01_4_sans_borne` : sans bornes, la liste n’est pas restreinte par le prix.
 - **Critères couverts** : AC-01.1 à AC-01.4.
 - **Vérification** : `docker compose run --rm backend pytest tests/test_filtre_prix.py`
 
@@ -83,10 +83,10 @@
 
 | Critère | Test | Étape |
 |---|---|---:|
-| AC-01.1 | `test_filtre_prix_ac_us01_01_bornes_inclusives`, `test_filtre_prix_ac_us01_01_filtre_avant_pagination` | 1 |
-| AC-01.2 | `test_filtre_prix_ac_us01_02_minimum_seul` | 1 |
-| AC-01.3 | `test_filtre_prix_ac_us01_03_maximum_seul` | 1 |
-| AC-01.4 | `test_filtre_prix_ac_us01_04_sans_borne` | 1 |
+| AC-01.1 | `test_filtre_prix_ac_01_1_bornes_inclusives`, `test_filtre_prix_ac_01_1_filtre_avant_pagination` | 1 |
+| AC-01.2 | `test_filtre_prix_ac_01_2_minimum_seul` | 1 |
+| AC-01.3 | `test_filtre_prix_ac_01_3_maximum_seul` | 1 |
+| AC-01.4 | `test_filtre_prix_ac_01_4_sans_borne` | 1 |
 | AC-01.5 | Recette manuelle, point 6 | 3 |
 | AC-01.6 | `test_filtre_prix_ac_us01_06_borne_negative_refusee` | 2 |
 | AC-01.7 | `test_filtre_prix_ac_us01_07_borne_non_numerique_refusee` | 2,  |
