@@ -49,10 +49,9 @@
     - entrée contenant `id`, `item_id`, `item.titre`, `date_debut`, `date_fin` et `statut` ;
     - objet global contenant `emprunts` et `prets`.
 - **Tests à écrire** :
-  - `test_ac_01_4_historique_emprunts_exclut_autres_emprunteurs` : vérifie le filtrage par emprunteur.
-  - `test_ac_01_5_historique_emprunts_est_trie_du_plus_recent` : vérifie l'ordre décroissant.
-  - `test_ac_02_4_historique_prets_exclut_autres_proprietaires` : vérifie le filtrage par propriétaire.
-  - `test_ac_02_5_historique_prets_est_trie_du_plus_recent` : vérifie l'ordre décroissant.
+  - `test_historique_ac_01_5_emprunts_est_trie_du_plus_recent` : vérifie l'ordre décroissant.
+  - `test_historique_ac_02_5_prets_est_trie_du_plus_recent` : vérifie l'ordre décroissant.
+  - Les tests de filtrage AC-01.4 et AC-02.4 sont vérifiés au niveau API à l'étape 2.
 - **Critères d'acceptation couverts** : AC-01.4, AC-01.5, AC-02.4, AC-02.5
 - **Vérification** :
 
@@ -74,12 +73,12 @@
   - Déclarer la réponse avec les schémas Pydantic d'historique.
   - Conserver la réponse anonyme en `401` grâce à l'authentification existante.
 - **Tests à écrire** :
-  - `test_ac_01_1_historique_emprunts_affiche_details` : titre, dates et statut présents.
-  - `test_ac_01_2_historique_emprunts_vide_retourne_etat_vide` : liste `emprunts` vide.
-  - `test_ac_01_3_historique_emprunts_anonyme_retourne_401` : aucune donnée anonyme.
-  - `test_ac_02_1_historique_prets_affiche_details` : titre, dates et statut présents.
-  - `test_ac_02_2_historique_prets_vide_retourne_etat_vide` : liste `prets` vide.
-  - `test_ac_02_3_historique_prets_anonyme_retourne_401` : aucune donnée anonyme.
+  - `test_historique_ac_01_1_emprunts_affiche_details` : titre, dates et statut présents.
+  - `test_historique_ac_01_2_emprunts_vide_retourne_etat_vide` : liste `emprunts` vide.
+  - `test_historique_ac_01_3_emprunts_anonyme_retourne_401` : aucune donnée anonyme.
+  - `test_historique_ac_02_1_prets_affiche_details` : titre, dates et statut présents.
+  - `test_historique_ac_02_2_prets_vide_retourne_etat_vide` : liste `prets` vide.
+  - `test_historique_ac_02_3_prets_anonyme_retourne_401` : aucune donnée anonyme.
   - Réécrire les tests AC-01.4 et AC-02.4 au niveau API : un utilisateur connecté
     appelle GET /reservations/historique et ne reçoit aucune réservation d'un autre
     emprunteur ni d'un objet d'un autre propriétaire.
@@ -122,16 +121,16 @@
 
 | Critère | Test | Étape |
 |---|---|---|
-| AC-01.1 | `test_ac_01_1_historique_emprunts_affiche_details` | 2 |
-| AC-01.2 | `test_ac_01_2_historique_emprunts_vide_retourne_etat_vide` | 2 |
-| AC-01.3 | `test_ac_01_3_historique_emprunts_anonyme_retourne_401` | 2 |
-| AC-01.4 | `test_ac_01_4_historique_emprunts_exclut_autres_emprunteurs` | 2 |
-| AC-01.5 | `test_ac_01_5_historique_emprunts_est_trie_du_plus_recent` | 1 |
-| AC-02.1 | `test_ac_02_1_historique_prets_affiche_details` | 2 |
-| AC-02.2 | `test_ac_02_2_historique_prets_vide_retourne_etat_vide` | 2 |
-| AC-02.3 | `test_ac_02_3_historique_prets_anonyme_retourne_401` | 2 |
-| AC-02.4 | `test_ac_02_4_historique_prets_exclut_autres_proprietaires` | 2 |
-| AC-02.5 | `test_ac_02_5_historique_prets_est_trie_du_plus_recent` | 1 |
+| AC-01.1 | `test_historique_ac_01_1_emprunts_affiche_details` | 2 |
+| AC-01.2 | `test_historique_ac_01_2_emprunts_vide_retourne_etat_vide` | 2 |
+| AC-01.3 | `test_historique_ac_01_3_emprunts_anonyme_retourne_401` | 2 |
+| AC-01.4 | `test_historique_ac_01_4_emprunts_exclut_autres_emprunteurs` | 2 |
+| AC-01.5 | `test_historique_ac_01_5_emprunts_est_trie_du_plus_recent` | 1 |
+| AC-02.1 | `test_historique_ac_02_1_prets_affiche_details` | 2 |
+| AC-02.2 | `test_historique_ac_02_2_prets_vide_retourne_etat_vide` | 2 |
+| AC-02.3 | `test_historique_ac_02_3_prets_anonyme_retourne_401` | 2 |
+| AC-02.4 | `test_historique_ac_02_4_prets_exclut_autres_proprietaires` | 2 |
+| AC-02.5 | `test_historique_ac_02_5_prets_est_trie_du_plus_recent` | 1 |
 
 ## 5. Migration et retour arrière
 

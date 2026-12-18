@@ -87,3 +87,21 @@ pour rédiger la fiche dans docs/features/historique/fiche.md.»
     sont les mêmes que ceux de la feature avis, dans le même fichier de tests.
     Les tests ne sont pas perdus, car les noms complets diffèrent, mais c'est ambigu -> 
     pytest -k ac_01_5 lance un test de chaque feature.Je les renomme donc à l'étape 2.
+
+#### Etape 2
+
+- **Prompt** : "Implémente uniquement l'étape 2 du plan docs/features/historique/plan.md.
+Ne touche à aucun fichier qui n'est pas listé dans cette étape.
+Nomme tous les tests de cette feature test_historique_ac_<story>_<critère>_<description>,
+renomme aussi les deux tests de tri de l'étape 1 sur ce modèle, et mets à jour
+le tableau de traçabilité du plan.
+Lance ensuite les tests avec : docker compose run --rm backend pytest"
+
+- **Ce que l'agent a bien fait** :
+
+  - Route déclarée avant /{reservation_id}, identité tirée uniquement du jeton.
+  - Tests d'isolation écrits au niveau de l'API, comme prévu dans le plan corrigé.
+  - Tous les tests renommés en test_historique_ac_..., tableau de traçabilité
+    mis à jour, pytest -k historique lance exactement les 10 tests de la feature.
+  - Résultat : 85 passed ; la route répond 401 sans connexion.
+
