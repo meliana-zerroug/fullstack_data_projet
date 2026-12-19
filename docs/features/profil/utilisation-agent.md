@@ -1,0 +1,66 @@
+# Journal d'utilisation de l'agent
+
+## Feature profil
+
+### Fiche
+
+- **Prompt** : " /fiche-feature Je veux une feature "Modifier son profil et son mot de passe".
+Un utilisateur connecté peut :
+- changer son nom affiché ;
+- changer son mot de passe en donnant son ancien mot de passe.
+Pose-moi tes questions une par une avant d'écrire la fiche dans docs/features/profil/fiche.md. " 
+
+- **Ce que l'agent a fait** :
+
+Voici les questions qu'il m a posé 
+  -Quel problème concret cette fonctionnalité doit-elle résoudre pour les utilisateurs ? (Par exemple : nom affiché incorrect ou besoin de remplacer un mot de passe connu/oublié.)
+
+  -Quels utilisateurs sont concernés et dans quelles conditions peuvent-ils modifier le profil ou le mot de passe ?
+
+  -Dans quels cas faut-il refuser une modification ? Je pense notamment à un ancien mot de passe incorrect, des données invalides et un utilisateur non connecté. Y a-t-il d'autres refus ou règles à prévoir ?
+
+  - Qu'est-ce qui doit rester explicitement hors périmètre de cette feature ? (Par exemple : email, récupération de mot de passe, autres informations du profil, session/déconnexion après changement.)
+
+- **Ce qu'il a bien fait** :
+
+ - Il a remarqué tout seul qu' après un
+    changement de mot de passe, les sessions déjà ouvertes restent actives.
+  - Il a précisé que l'identité doit venir du jeton et pas des données envoyées.
+  - Il a réutilisé les règles de l'inscription (nom de 2 à 80 caractères, mot de
+    passe de 12 à 128) et les fonctions de hachage qui existaient déjà.
+  - AC-02.1 vérifie que le nouveau mot de passe fonctionne et que l'ancien ne
+    fonctionne plus.
+
+
+- **Ce que j'ai corrigé** :
+  - La section 7 était vide et les mêmes questions étaient en section 9. J'ai rempli avec mes décisions
+  - Sa métrique demandait de compter les modifications, ce que le projet ne fait
+    pas. Je l'ai remplacée par un test avec 5 utilisateurs.
+
+### Plan
+
+- **Prompt** : 
+
+- **Ce qu'il a bien fait** :
+  -
+
+- **Ce que j'ai corrigé** :
+  -
+
+### Implémentation
+
+#### Étape 1
+
+- **Prompt** :
+
+- **Ce que l'agent a bien fait** :
+  -
+
+- **Ce que j'ai corrigé / à faire attention** :
+  -
+
+- **Vérification** :
+
+
+### Revue
+
