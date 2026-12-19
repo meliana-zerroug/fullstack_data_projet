@@ -39,10 +39,16 @@ Voici les questions qu'il m a posé
 
 ### Plan
 
-- **Prompt** : 
+- **Prompt** : " Rédige le plan d'implémentation de la fiche docs/features/profil/fiche.md,
+en suivant le template docs/templates/plan-implementation.md.
+Nomme les tests test_profil_ac_<story>_<critère>_<description>.
+Il n'y a pas d'infrastructure de tests frontend : vérifie le frontend par une recette manuelle. " 
 
 - **Ce qu'il a bien fait** :
-  -
+  - Avant d'écrire le plan, il a vu que la fiche promettait un nom visible sur les
+  avis, alors que les avis n'affichent pas leur auteur. J'ai donc corrigé la fiche,
+  le nom est vérifié sur la page profil et comme propriétaire des annonces, et
+  l'affichage des avis est passé hors périmètre.
 
 - **Ce que j'ai corrigé** :
   -

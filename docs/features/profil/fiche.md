@@ -4,7 +4,7 @@
 
 ## 1. Le problème
 
-Après la création de son compte, un utilisateur ne peut plus corriger ou changer son nom affiché, pourtant visible par les autres sur ses annonces et ses avis. Il ne peut pas non plus remplacer un mot de passe qu'il pense compromis. Il risque alors de recréer un compte et de perdre le lien avec ses objets, ses réservations et ses avis.
+Après la création de son compte, un utilisateur ne peut plus corriger ou changer son nom affiché, pourtant visible par les autres sur ses annonces. Il ne peut pas non plus remplacer un mot de passe qu'il pense compromis. Il risque alors de recréer un compte et de perdre le lien avec ses objets, ses réservations et ses avis.
 
 ## 2. L'hypothèse et la métrique
 
@@ -25,8 +25,8 @@ En tant qu'utilisateur connecté, je veux changer mon nom affiché afin de corri
 ```text
 AC-01.1  Given je suis connecté
          When je soumets un nom affiché valide
-         Then mon nouveau nom est enregistré et apparaît sur mes annonces
-         et mes avis
+         Then mon nouveau nom est enregistré : il apparaît sur ma page profil
+         et comme propriétaire de mes annonces dans l'API (champ owner)
 
 AC-01.2  Given je ne suis pas connecté
          When je tente de changer un nom affiché
@@ -72,6 +72,7 @@ AC-02.5  Given je suis connecté et je fournis mon ancien mot de passe correct
 - Récupérer un mot de passe oublié par email.
 - Supprimer son compte.
 - Ajouter ou changer une photo de profil.
+- Afficher les avis et le nom de leur auteur.
 
 ## 6. Évaluation technique
 
