@@ -49,9 +49,17 @@ Il n'y a pas d'infrastructure de tests frontend : vérifie le frontend par une r
   avis, alors que les avis n'affichent pas leur auteur. J'ai donc corrigé la fiche,
   le nom est vérifié sur la page profil et comme propriétaire des annonces, et
   l'affichage des avis est passé hors périmètre.
+  - Il vérifie AC-02.1 par une vraie connexion, le nouveau mot de passe marche et
+    l'ancien ne marche plus.
+  - Il vérifie le nouveau nom à deux endroits : /auth/me et le champ owner d'une annonce.
 
 - **Ce que j'ai corrigé** :
-  -
+  
+  - Le planificateur est en lecture seule donc il n'a pas pu corriger la fiche. Je l'ai
+    corrigée moi-même (nom visible sur les annonces, affichage des avis hors périmètre).
+  - Un ancien mot de passe faux renvoie 403, et le frontend transforme tout 403 en
+    page d'erreur. J'ai ajouté à l'étape 3 que le formulaire doit intercepter ce 403
+    et afficher un message.
 
 ### Implémentation
 
