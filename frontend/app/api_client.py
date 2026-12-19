@@ -66,8 +66,30 @@ class ApiClient:
     def get_reputation(self, item_id: int) -> dict[str, Any]:
         return self._send("GET", f"/items/{item_id}/reputation")
 
-    def create_item(self, token: str | None, data: dict[str, Any]) -> dict[str, Any]:
-        return self._send("POST", "/items", token=token, json=data)
+    def create_item(
+        self,
+        token: str | None,
+        data: dict[str, Any],
+        image: tuple[str, bytes, str] | None = None,
+    ) -> dict[str, Any]:
+        files = {"image": image} if image is not None else None
+        return self._send("POST", "/items", token=token, data=data, files=files)
+
+    def get_me(self, token: str) -> dict[str, Any]:
+        return self._send("GET", "/auth/me", token=token)
+
+    def update_item_image(
+        self, token: str | None, item_id: int, image: tuple[str, bytes, str]
+    ) -> dict[str, Any]:
+        return self._send(
+            "PUT",
+            f"/items/{item_id}/image",
+            token=token,
+            files={"image": image},
+        )
+
+    def delete_item_image(self, token: str | None, item_id: int) -> None:
+        self._send("DELETE", f"/items/{item_id}/image", token=token)
 
     # ---------- Réservations ----------
 

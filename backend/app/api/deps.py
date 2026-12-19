@@ -3,9 +3,11 @@ from typing import Annotated
 from fastapi import Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.db.session import SessionLocal
+from app.core.config import settings
 from app.repositories.avis import AvisRepository
 from app.repositories.item import ItemRepository
 from app.services.item import ItemService
+from app.services.image_storage import ImageStorage
 from app.repositories.user import UserRepository
 from app.repositories.reservation import ReservationRepository
 from app.services.avis import AvisService
@@ -31,8 +33,16 @@ def get_db() -> Generator[Session, None, None]:
 
 DbSession = Annotated[Session, Depends(get_db)]
 
-def get_item_service(db: DbSession) -> ItemService:
-    return ItemService(ItemRepository(db), UserRepository(db))
+
+def get_image_storage() -> ImageStorage:
+    return ImageStorage(settings.item_images_dir)
+
+
+ImageStorageDep = Annotated[ImageStorage, Depends(get_image_storage)]
+
+
+def get_item_service(db: DbSession, images: ImageStorageDep) -> ItemService:
+    return ItemService(ItemRepository(db), UserRepository(db), images, db)
 
 
 ItemServiceDep = Annotated[ItemService, Depends(get_item_service)]

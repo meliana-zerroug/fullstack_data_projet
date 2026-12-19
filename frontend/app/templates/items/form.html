@@ -15,7 +15,7 @@
   </div>
 {% endif %}
 
-<form method="post" action="/items">
+<form method="post" action="/items" enctype="multipart/form-data">
   <label for="titre">Titre</label>
   <input type="text" id="titre" name="titre" required minlength="3"
          value="{{ saisie.titre if saisie else '' }}">
@@ -31,6 +31,9 @@
     <input type="checkbox" name="disponible" {% if not saisie or saisie.disponible %}checked{% endif %}>
     Disponible
   </label>
+
+  <label for="image">Image (facultative, JPEG, PNG ou WebP; 5 Mio maximum)</label>
+  <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
 
   <button type="submit">Créer</button>
 </form>
