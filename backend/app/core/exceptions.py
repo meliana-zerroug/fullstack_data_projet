@@ -20,3 +20,15 @@ class AccesRefuse(DomainError):
 
 class EmailDejaUtilise(DomainError):
     """Un compte existe déjà avec cet email."""
+
+
+class FichierImageInvalide(DomainError):
+    """Le contenu ne correspond pas à un format d'image accepté."""
+
+
+class FichierImageTropVolumineux(DomainError):
+    """Le fichier image dépasse la taille maximale autorisée."""
+
+
+class StockageImageIndisponible(DomainError):
+    """Le stockage des images ne peut pas traiter la requête."""
