@@ -84,7 +84,52 @@ Il n'y a pas d'infrastructure de tests frontend : vérifie le frontend par une r
   - Pydantic ajoute « Value error, » devant le message du mot de passe identique ce sera
     à vérifier sur la page à l'étape 3.
 
+#### Étape 2
 
+- **Prompt** : "Implémente uniquement l'étape 2 du plan docs/features/profil/plan.md.
+Ne touche à aucun fichier qui n'est pas listé dans cette étape.
+Respecte les conventions de AGENTS.md.
+Nomme les tests test_profil_ac_<story>_<critère>_<description>, comme dans le plan.
+Lance ensuite les tests avec : docker compose run --rm backend pytest"
+
+- **Ce que l'agent a bien fait** :
+  - Les deux routes prennent l'utilisateur depuis le jeton. Un id
+    envoyé dans la requête est refusé (422).
+  - AC-01.1 vérifie le nouveau nom sur /auth/me.
+  - AC-02.1 vérifie par une vraie connexion que le nouveau mot de passe marche et
+    que l'ancien ne marche plus.
+  - Les tests vérifient que la réponse ne contient pas de mot de passe.
+  - 142 tests passés (dont 11 nouveaux).
+
+- **À faire attention pour l'étape 3** :
+  - Le message du mot de passe identique arrive avec le préfixe « Value error, »
+    ajouté par Pydantic.
+  - Le 403 doit être intercepté dans le formulaire, sinon le frontend affiche sa
+    page d'erreur générale.
+
+#### Étape 3
+
+- **Prompt** : "Implémente uniquement l'étape 3 du plan docs/features/profil/plan.md.
+Ne touche à aucun fichier qui n'est pas listé dans cette étape.
+Respecte les conventions de AGENTS.md (pas de |safe dans les templates).
+Attention :
+- l'API renvoie 403 quand l'ancien mot de passe est faux : intercepte-le dans le formulaire et affiche "L'ancien mot de passe est incorrect." ;
+- les messages 422 de Pydantic commencent par "Value error, " : n'affiche pas ce préfixe ;
+- tous les messages affichés doivent être en français."
+
+- **Ce que l'agent a bien fait** :
+  - Le 403 de l'ancien mot de passe faux est intercepté on a bien un message dans le
+    formulaire au lieu de la page d'erreur générale.
+  - Le préfixe « Value error, » est retiré, et les messages de Pydantic sont
+    traduits en français.
+  - Les champs mot de passe ne sont jamais réaffichés après une erreur.
+  - Le lien « Mon profil » n'apparaît que pour un utilisateur qui est connecté.
+
+- **Ce que j'ai corrigé** :
+  - Avec un nouveau mot de passe identique à l'ancien, la page affichait « Les
+    informations fournies sont invalides. ». Cette erreur compare deux champs, donc
+    Pydantic la rattache à « body » et pas à « new_password », et le code ne la
+    reconnaissait pas. J'ai ajouté la reconnaissance du message.
 
 ### Revue
 

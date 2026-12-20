@@ -85,8 +85,29 @@ class ApiClient:
         files = {"image": image} if image is not None else None
         return self._send("POST", "/items", token=token, data=data, files=files)
 
-    def get_me(self, token: str) -> dict[str, Any]:
+    def get_me(self, token: str | None) -> dict[str, Any]:
         return self._send("GET", "/auth/me", token=token)
+
+    def update_display_name(self, token: str | None, display_name: str) -> dict[str, Any]:
+        return self._send(
+            "PATCH",
+            "/auth/me",
+            token=token,
+            json={"display_name": display_name},
+        )
+
+    def update_password(
+        self, token: str | None, current_password: str, new_password: str
+    ) -> dict[str, Any]:
+        return self._send(
+            "PUT",
+            "/auth/me/password",
+            token=token,
+            json={
+                "current_password": current_password,
+                "new_password": new_password,
+            },
+        )
 
     def update_item_image(
         self, token: str | None, item_id: int, image: tuple[str, bytes, str]
