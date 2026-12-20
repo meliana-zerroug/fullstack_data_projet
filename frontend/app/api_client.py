@@ -60,10 +60,13 @@ class ApiClient:
     def list_items(
         self,
         limit: int = 20,
+        q: str | None = None,
         tarif_min: str | None = None,
         tarif_max: str | None = None,
     ) -> list[dict[str, Any]]:
         params: dict[str, Any] = {"limit": limit}
+        if q is not None:
+            params["q"] = q
         if tarif_min is not None:
             params["tarif_min"] = tarif_min
         if tarif_max is not None:

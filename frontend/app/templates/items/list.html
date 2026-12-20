@@ -9,6 +9,11 @@
 
 <form method="get" action="/items">
   <div>
+    <label for="q">Nom de l'objet</label>
+    <input type="text" id="q" name="q"
+           value="{{ q if q is not none else '' }}">
+  </div>
+  <div>
     <label for="tarif_min">Tarif minimum par jour (€)</label>
     <input type="text" inputmode="decimal" id="tarif_min" name="tarif_min"
            value="{{ tarif_min if tarif_min is not none else '' }}">
@@ -18,7 +23,7 @@
     <input type="text" inputmode="decimal" id="tarif_max" name="tarif_max"
            value="{{ tarif_max if tarif_max is not none else '' }}">
   </div>
-  <button type="submit">Filtrer</button>
+  <button type="submit">Rechercher</button>
 </form>
 
 {% if erreurs %}

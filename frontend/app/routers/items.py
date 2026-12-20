@@ -14,10 +14,11 @@ MAX_IMAGE_BYTES = 5 * 1024 * 1024
 @router.get("/items", response_class=HTMLResponse)
 def list_items_page(
     request: Request,
+    q: str | None = None,
     tarif_min: str | None = None,
     tarif_max: str | None = None,
 ) -> HTMLResponse:
-    saisie = {"tarif_min": tarif_min, "tarif_max": tarif_max}
+    saisie = {"q": q, "tarif_min": tarif_min, "tarif_max": tarif_max}
     criteres = {
         nom: valeur.strip() if valeur is not None else None
         for nom, valeur in saisie.items()
