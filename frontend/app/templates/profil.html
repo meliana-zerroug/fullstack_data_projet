@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Mon profil — GearShare{% endblock %}
+
+{% block content %}
+<h1>Mon profil</h1>
+
+{% if succes == "nom" %}
+  <p class="alerte alerte-succes">Votre nom affiché a été modifié.</p>
+{% elif succes == "mot_de_passe" %}
+  <p class="alerte alerte-succes">Votre mot de passe a été modifié.</p>
+{% endif %}
+
+<section>
+  <h2>Modifier mon nom affiché</h2>
+  {% if erreurs_nom %}
+    <div class="alerte alerte-erreur">
+      <ul>
+        {% for message in erreurs_nom %}<li>{{ message }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <form method="post" action="/profil/nom">
+    <label for="display_name">Nom affiché</label>
+    <input type="text" id="display_name" name="display_name" required minlength="2" maxlength="80"
+           value="{{ nom_saisi if nom_saisi is not none else utilisateur.display_name }}">
+    <button type="submit">Enregistrer le nom</button>
+  </form>
+</section>
+
+<section>
+  <h2>Modifier mon mot de passe</h2>
+  {% if erreurs_mot_de_passe %}
+    <div class="alerte alerte-erreur">
+      <ul>
+        {% for message in erreurs_mot_de_passe %}<li>{{ message }}</li>{% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+  <form method="post" action="/profil/mot-de-passe">
+    <label for="current_password">Ancien mot de passe</label>
+    <input type="password" id="current_password" name="current_password"
+           autocomplete="current-password" required>
+
+    <label for="new_password">Nouveau mot de passe (12 à 128 caractères)</label>
+    <input type="password" id="new_password" name="new_password"
+           autocomplete="new-password" required minlength="12" maxlength="128">
+
+    <button type="submit">Enregistrer le mot de passe</button>
+  </form>
+</section>
+{% endblock %}

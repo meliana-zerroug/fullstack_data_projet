@@ -13,6 +13,7 @@ from app.repositories.reservation import ReservationRepository
 from app.services.avis import AvisService
 from app.services.reservation import ReservationService
 from app.services.auth import AuthService
+from app.services.profile import ProfileService
 import jwt
 from fastapi.security import OAuth2PasswordBearer
 from app.core.security import decode_access_token
@@ -68,6 +69,13 @@ def get_auth_service(db: DbSession) -> AuthService:
 
 
 AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
+
+
+def get_profile_service(db: DbSession) -> ProfileService:
+    return ProfileService(UserRepository(db))
+
+
+ProfileServiceDep = Annotated[ProfileService, Depends(get_profile_service)]
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 

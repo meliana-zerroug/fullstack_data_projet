@@ -19,3 +19,9 @@ class UserRepository:
         self.db.flush()
         self.db.refresh(user)
         return user
+
+    def update(self, user: User) -> User:
+        self.db.add(user)
+        self.db.flush()
+        self.db.refresh(user)
+        return user
