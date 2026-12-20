@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, model_validator
 
 
 class UserPublic(BaseModel):
@@ -14,6 +14,25 @@ class UserCreate(BaseModel):
     email: EmailStr
     password: str = Field(min_length=12, max_length=128)
     display_name: str = Field(min_length=2, max_length=80)
+
+
+class UserDisplayNameUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    display_name: str = Field(min_length=2, max_length=80)
+
+
+class UserPasswordUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    current_password: str
+    new_password: str = Field(min_length=12, max_length=128)
+
+    @model_validator(mode="after")
+    def check_new_password_differs(self):
+        if self.new_password == self.current_password:
+            raise ValueError("Le nouveau mot de passe doit être différent de l'ancien.")
+        return self
 
 
 class UserRead(BaseModel):

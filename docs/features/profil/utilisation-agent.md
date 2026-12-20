@@ -65,15 +65,25 @@ Il n'y a pas d'infrastructure de tests frontend : vérifie le frontend par une r
 
 #### Étape 1
 
-- **Prompt** :
+- **Prompt** : "Implémente uniquement l'étape 1 du plan docs/features/profil/plan.md.
+  Ne touche à aucun fichier qui n'est pas listé dans cette étape.
+  Respecte les conventions de AGENTS.md.
+  Nomme les tests test_profil_ac_<story>_<critère>_<description>, comme dans le plan.
+  Lance ensuite les tests avec : docker compose run --rm backend pytest"
 
 - **Ce que l'agent a bien fait** :
-  -
+  - Le refus d'un nouveau mot de passe identique est dans le schéma, qui compare bien
+    les deux valeurs qui sont reçues.
+  - Avec un ancien mot de passe incorrect, le test vérifie que ça n'a pas
+    changé et que rien n'est enregistré.
+  - AC-02.1 vérifie que le nouveau mot de passe fonctionne et que l'ancien ne
+    fonctionne plus.
+  - 131 tests passés (dont 9 nouveaux).
 
-- **Ce que j'ai corrigé / à faire attention** :
-  -
+- **à faire attention** :
+  - Pydantic ajoute « Value error, » devant le message du mot de passe identique ce sera
+    à vérifier sur la page à l'étape 3.
 
-- **Vérification** :
 
 
 ### Revue
