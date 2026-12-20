@@ -10,17 +10,22 @@
   <header>
     <nav>
       <a href="/" class="logo">GearShare</a>
-      <a href="/items">Objets</a>
+      <ul>
+        <li><a href="/items">Objets</a></li>
       {% if request.cookies.get("access_token") %}
-        <a href="/profil">Mon profil</a>
-        <a href="/historique">Historique</a>
-        <form method="post" action="/deconnexion" style="display:inline">
-          <button type="submit">Se déconnecter</button>
-        </form>
+        <li><a href="/profil">Mon profil</a></li>
+        <li><a href="/historique">Historique</a></li>
+        <li>
+          <form method="post" action="/deconnexion" style="display:inline" class="deconnexion">
+            <button type="submit" class="deconnexion">Se déconnecter</button>
+          </form>
+        </li>
       {% else %}
-        <a href="/connexion">Se connecter</a>
-        <a href="/inscription">Créer un compte</a>
+        <li><a href="/connexion">Se connecter</a></li>
+        <li><a href="/inscription">Créer un compte</a></li>
       {% endif %}
+    
+      </ul>
     </nav>
   </header>
   <main>

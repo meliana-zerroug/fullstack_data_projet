@@ -48,16 +48,18 @@
 {% if est_proprietaire %}
   <section class="gestion-image">
     <h2>Image de l'objet</h2>
-    <form method="post" action="/items/{{ item.id }}/image" enctype="multipart/form-data">
-      <label for="image">Ajouter ou remplacer l'image (JPEG, PNG ou WebP; 5 Mio maximum)</label>
-      <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
-      <button type="submit">Enregistrer l'image</button>
-    </form>
-    {% if item.has_image %}
-      <form method="post" action="/items/{{ item.id }}/image/remove">
-        <button type="submit">Retirer l'image</button>
+    <div class="border">  
+      <form method="post" action="/items/{{ item.id }}/image" enctype="multipart/form-data" class="no-border-form">
+        <label for="image">Ajouter ou remplacer l'image (JPEG, PNG ou WebP; 5 Mio maximum)</label>
+        <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+        <button type="submit">Enregistrer l'image</button>
       </form>
-    {% endif %}
+      {% if item.has_image %}
+        <form method="post" action="/items/{{ item.id }}/image/remove" class="no-border-form">
+          <button type="submit">Retirer l'image</button>
+        </form>
+      {% endif %}
+      </div>
   </section>
 {% endif %}
 
@@ -76,12 +78,12 @@
           <td>{{ r.statut }}</td>
           <td>
             {% if r.statut == "active" %}
-              <form method="post" action="/reservations/{{ r.id }}">
+              <form method="post" action="/reservations/{{ r.id }}" class="no-border-form">
                 <input type="hidden" name="statut" value="annulee">
                 <input type="hidden" name="item_id" value="{{ item.id }}">
                 <button type="submit">Annuler</button>
               </form>
-              <form method="post" action="/reservations/{{ r.id }}/terminer">
+              <form method="post" action="/reservations/{{ r.id }}/terminer" class="no-border-form">
                 <input type="hidden" name="item_id" value="{{ item.id }}">
                 <button type="submit">Clôturer</button>
               </form>
