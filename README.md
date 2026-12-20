@@ -51,14 +51,14 @@ jamais commité.
 Chaque feature a sa fiche et son plan dans `docs/features/<feature>/`, et elle est
 passée par une pull request relue par l'autre membre du groupe.
 
-| Feature | Ce qu'elle fait | Dossier |
-|---|---|---|
-| Historique | une page « mes emprunts » et « mes prêts » | [historique](docs/features/historique/) |
-| Filtre par prix | filtrer les objets par tarif minimum et maximum | [filtre-prix](docs/features/filtre-prix/) |
-| Profil | changer son nom affiché et son mot de passe | [profil](docs/features/profil/) |
-| Image des objets | le propriétaire ajoute, remplace ou retire une image | [illustration-item](docs/features/illustration-item/) |
-| Filtre par nom | chercher un objet par son nom | Damien | [filtre-nom](docs/features/filtre-nom/) |
-| Changement visuel | formulaires encadrés, menu et boutons plus lisibles | - |
+| Feature | Ce qu'elle fait |
+|---|---|
+| Historique | une page « mes emprunts » et « mes prêts » |
+| Filtre par prix | filtrer les objets par tarif minimum et maximum |
+| Profil | changer son nom affiché et son mot de passe |
+| Image des objets | le propriétaire ajoute, remplace ou retire une image |
+| Filtre par nom | chercher un objet par son nom |
+| Changement visuel | formulaires encadrés, menu et boutons plus lisibles |
 
 Les traces de nos prompts et de leurs itérations sont dans les journaux
 `utilisation-agent.md` de chaque feature.
