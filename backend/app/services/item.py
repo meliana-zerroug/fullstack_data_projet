@@ -1,9 +1,11 @@
 import logging
+from decimal import Decimal
 
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import (
     AccesRefuse,
+    BornesTarifInvalides,
     RessourceIntrouvable,
     StockageImageIndisponible,
 )
@@ -54,9 +56,25 @@ class ItemService:
         return item
 
     def lister(
-        self, *, skip: int, limit: int, q: str | None, disponible: bool | None
+        self,
+        *,
+        skip: int,
+        limit: int,
+        q: str | None,
+        disponible: bool | None,
+        tarif_min: Decimal | None = None,
+        tarif_max: Decimal | None = None,
     ) -> list[Item]:
-        return self.items.list_all(skip=skip, limit=limit, q=q, disponible=disponible)
+        if tarif_min is not None and tarif_max is not None and tarif_min > tarif_max:
+            raise BornesTarifInvalides("Le tarif minimum ne peut pas dépasser le tarif maximum.")
+        return self.items.list_all(
+            skip=skip,
+            limit=limit,
+            q=q,
+            disponible=disponible,
+            tarif_min=tarif_min,
+            tarif_max=tarif_max,
+        )
 
     def creer(
         self, data: ItemCreate, owner_id: int, contenu_image: bytes | None = None

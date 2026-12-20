@@ -1,3 +1,4 @@
+from decimal import Decimal
 from typing import Annotated
 
 from fastapi import APIRouter, File, Form, HTTPException, Path, Query, Request, Response, UploadFile
@@ -19,8 +20,21 @@ def list_items(
     limit: int = Query(default=20, ge=1, le=100),
     q: str | None = None,
     disponible: bool | None = None,
+    tarif_min: Decimal | None = Query(
+        default=None, ge=0, max_digits=10, decimal_places=2
+    ),
+    tarif_max: Decimal | None = Query(
+        default=None, ge=0, max_digits=10, decimal_places=2
+    ),
 ) -> list[Item]:
-    return service.lister(skip=skip, limit=limit, q=q, disponible=disponible)
+    return service.lister(
+        skip=skip,
+        limit=limit,
+        q=q,
+        disponible=disponible,
+        tarif_min=tarif_min,
+        tarif_max=tarif_max,
+    )
 
 
 @router.get("/{item_id}", response_model=ItemRead)

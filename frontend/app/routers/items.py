@@ -12,9 +12,64 @@ MAX_IMAGE_BYTES = 5 * 1024 * 1024
 
 
 @router.get("/items", response_class=HTMLResponse)
-def list_items_page(request: Request) -> HTMLResponse:
-    items = api_client.list_items()
-    return templates.TemplateResponse(request, "items/list.html", {"items": items})
+def list_items_page(
+    request: Request,
+    tarif_min: str | None = None,
+    tarif_max: str | None = None,
+) -> HTMLResponse:
+    saisie = {"tarif_min": tarif_min, "tarif_max": tarif_max}
+    criteres = {
+        nom: valeur.strip() if valeur is not None else None
+        for nom, valeur in saisie.items()
+    }
+    criteres = {nom: valeur or None for nom, valeur in criteres.items()}
+
+    try:
+        items = api_client.list_items(**criteres)
+    except ApiError as exc:
+        if exc.status_code != 422:
+            raise
+        if isinstance(exc.detail, list):
+            messages_tarif = {
+                "tarif_min": (
+                    "Le tarif minimum doit être un nombre supérieur ou égal à zéro, "
+                    "avec au plus deux décimales."
+                ),
+                "tarif_max": (
+                    "Le tarif maximum doit être un nombre supérieur ou égal à zéro, "
+                    "avec au plus deux décimales."
+                ),
+            }
+            erreurs = []
+            messages_bruts = exc.messages()
+            champs_traduits: set[str] = set()
+            for index, erreur in enumerate(exc.detail):
+                loc = erreur.get("loc", [])
+                champ = loc[-1] if loc else None
+                if champ in messages_tarif:
+                    if champ not in champs_traduits:
+                        erreurs.append(messages_tarif[champ])
+                        champs_traduits.add(champ)
+                else:
+                    erreurs.append(messages_bruts[index])
+        else:
+            erreurs = exc.messages()
+        return templates.TemplateResponse(
+            request,
+            "items/list.html",
+            {
+                "items": [],
+                **saisie,
+                "erreurs": erreurs,
+            },
+            status_code=422,
+        )
+
+    return templates.TemplateResponse(
+        request,
+        "items/list.html",
+        {"items": items, **saisie, "filtre_actif": any(criteres.values())},
+    )
 
 
 @router.get("/items/new", response_class=HTMLResponse)
