@@ -3,7 +3,7 @@ from app.models.reservation import Reservation
 from app.repositories.item import ItemRepository
 from app.repositories.reservation import ReservationRepository
 from app.repositories.user import UserRepository
-from app.schemas.reservation import ReservationCreate
+from app.schemas.reservation import HistoriqueRead, ReservationCreate
 
 
 class ReservationService:
@@ -25,6 +25,12 @@ class ReservationService:
 
     def lister(self, *, item_id: int | None, skip: int, limit: int) -> list[Reservation]:
         return self.reservations.list_all(item_id=item_id, skip=skip, limit=limit)
+
+    def obtenir_historique(self, current_user_id: int) -> HistoriqueRead:
+        return HistoriqueRead(
+            emprunts=self.reservations.list_by_borrower(current_user_id),
+            prets=self.reservations.list_by_owner(current_user_id),
+        )
 
     def creer(self, data: ReservationCreate, borrower_id: int) -> Reservation:
         item = self.items.get(data.item_id)

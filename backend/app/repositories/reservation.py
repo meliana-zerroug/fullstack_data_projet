@@ -1,8 +1,9 @@
 from datetime import date
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, contains_eager
 
+from app.models.item import Item
 from app.models.reservation import Reservation
 
 
@@ -12,6 +13,26 @@ class ReservationRepository:
 
     def get(self, reservation_id: int) -> Reservation | None:
         return self.db.get(Reservation, reservation_id)
+
+    def list_by_borrower(self, borrower_id: int) -> list[Reservation]:
+        stmt = (
+            select(Reservation)
+            .join(Reservation.item)
+            .options(contains_eager(Reservation.item))
+            .where(Reservation.borrower_id == borrower_id)
+            .order_by(Reservation.date_debut.desc(), Reservation.id.desc())
+        )
+        return list(self.db.scalars(stmt))
+
+    def list_by_owner(self, owner_id: int) -> list[Reservation]:
+        stmt = (
+            select(Reservation)
+            .join(Reservation.item)
+            .options(contains_eager(Reservation.item))
+            .where(Item.owner_id == owner_id)
+            .order_by(Reservation.date_debut.desc(), Reservation.id.desc())
+        )
+        return list(self.db.scalars(stmt))
 
     def list_all(
         self, *, item_id: int | None = None, skip: int = 0, limit: int = 20

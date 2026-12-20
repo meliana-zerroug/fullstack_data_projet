@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.api.deps import get_db
+from app.api.deps import get_db, get_image_storage
 from app.core.config import settings
 from app.core.security import create_access_token
 from app.main import app
@@ -15,6 +15,7 @@ from app.models import Base
 from app.models.item import Item
 from app.models.reservation import Reservation
 from app.models.user import User
+from app.services.image_storage import ImageStorage
 
 
 @pytest.fixture(scope="session")
@@ -38,11 +39,17 @@ def db(engine: Engine) -> Iterator[Session]:
 
 
 @pytest.fixture
-def client(db: Session) -> Iterator[TestClient]:
+def client(db: Session, image_storage: ImageStorage) -> Iterator[TestClient]:
     app.dependency_overrides[get_db] = lambda: db
+    app.dependency_overrides[get_image_storage] = lambda: image_storage
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()
+
+
+@pytest.fixture
+def image_storage(tmp_path) -> ImageStorage:
+    return ImageStorage(tmp_path / "item-images")
 
 
 @pytest.fixture

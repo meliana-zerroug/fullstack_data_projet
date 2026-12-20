@@ -57,10 +57,20 @@ class ApiClient:
         )
 
 
-    def list_items(self, limit: int = 20, q: str | None = None) -> list[dict[str, Any]]:
+    def list_items(
+        self,
+        limit: int = 20,
+        q: str | None = None,
+        tarif_min: str | None = None,
+        tarif_max: str | None = None,
+    ) -> list[dict[str, Any]]:
         params: dict[str, Any] = {"limit": limit}
         if q is not None:
             params["q"] = q
+        if tarif_min is not None:
+            params["tarif_min"] = tarif_min
+        if tarif_max is not None:
+            params["tarif_max"] = tarif_max
         return self._send("GET", "/items", params=params)
 
     def get_item(self, item_id: int) -> dict[str, Any]:
@@ -69,13 +79,38 @@ class ApiClient:
     def get_reputation(self, item_id: int) -> dict[str, Any]:
         return self._send("GET", f"/items/{item_id}/reputation")
 
-    def create_item(self, token: str | None, data: dict[str, Any]) -> dict[str, Any]:
-        return self._send("POST", "/items", token=token, json=data)
+    def create_item(
+        self,
+        token: str | None,
+        data: dict[str, Any],
+        image: tuple[str, bytes, str] | None = None,
+    ) -> dict[str, Any]:
+        files = {"image": image} if image is not None else None
+        return self._send("POST", "/items", token=token, data=data, files=files)
+
+    def get_me(self, token: str) -> dict[str, Any]:
+        return self._send("GET", "/auth/me", token=token)
+
+    def update_item_image(
+        self, token: str | None, item_id: int, image: tuple[str, bytes, str]
+    ) -> dict[str, Any]:
+        return self._send(
+            "PUT",
+            f"/items/{item_id}/image",
+            token=token,
+            files={"image": image},
+        )
+
+    def delete_item_image(self, token: str | None, item_id: int) -> None:
+        self._send("DELETE", f"/items/{item_id}/image", token=token)
 
     # ---------- Réservations ----------
 
     def list_reservations(self, token: str | None, item_id: int) -> list[dict[str, Any]]:
         return self._send("GET", "/reservations", token=token, params={"item_id": item_id})
+
+    def get_history(self, token: str | None) -> dict[str, Any]:
+        return self._send("GET", "/reservations/historique", token=token)
 
     def create_reservation(
         self, token: str | None, item_id: int, date_debut: date, date_fin: date
