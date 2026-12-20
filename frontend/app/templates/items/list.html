@@ -32,11 +32,12 @@
 {% if items %}
   <table>
     <thead>
-      <tr><th>Objet</th><th>Tarif / jour</th><th>Statut</th></tr>
+      <tr><th>Image</th><th>Objet</th><th>Tarif / jour</th><th>Statut</th></tr>
     </thead>
     <tbody>
       {% for item in items %}
         <tr>
+          <td><img class="image-item image-item-liste" src="{{ item.image_url }}" alt="{{ item.titre }}" loading="lazy"></td>
           <td><a href="/items/{{ item.id }}">{{ item.titre }}</a></td>
           <td>{{ item.tarif_jour }} €</td>
           <td>{{ "Disponible" if item.disponible else "Indisponible" }}</td>

@@ -1,4 +1,5 @@
 from decimal import Decimal
+from pathlib import Path
 
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
@@ -7,6 +8,7 @@ from app.models.item import Item
 from app.models.user import User
 from app.repositories.item import ItemRepository
 from app.repositories.user import UserRepository
+from app.services.image_storage import ImageStorage
 from app.services.item import ItemService
 
 
@@ -23,7 +25,9 @@ def _creer_items_au_tarif(db: Session, owner: User, tarifs: tuple[str, ...]) -> 
 
 
 def _service(db: Session) -> ItemService:
-    return ItemService(ItemRepository(db), UserRepository(db))
+    # Le filtre ne lit ni n'écrit d'image : le dossier n'est jamais utilisé.
+    images = ImageStorage(Path("/tmp/images-inutilisees"))
+    return ItemService(ItemRepository(db), UserRepository(db), images, db)
 
 
 def test_filtre_prix_ac_01_1_bornes_inclusives(db: Session, alice: User) -> None:

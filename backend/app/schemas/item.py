@@ -1,6 +1,7 @@
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, computed_field
+from app.core.config import settings
 from app.schemas.user import UserPublic
 
 class ItemCreate(BaseModel):
@@ -31,3 +32,16 @@ class ItemRead(BaseModel):
     tarif_jour: Decimal
     disponible: bool
     owner: UserPublic
+    image_key: str | None = Field(default=None, exclude=True)
+
+    @computed_field
+    @property
+    def image_url(self) -> str:
+        base_url = settings.public_media_base_url.rstrip("/")
+        image_key = self.image_key or "placeholder"
+        return f"{base_url}/media/{image_key}"
+
+    @computed_field
+    @property
+    def has_image(self) -> bool:
+        return self.image_key is not None

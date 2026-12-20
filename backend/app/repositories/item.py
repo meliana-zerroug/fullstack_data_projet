@@ -13,6 +13,10 @@ class ItemRepository:
     def get(self, item_id: int) -> Item | None:
         return self.db.get(Item, item_id)
 
+    def get_by_image_key(self, image_key: str) -> Item | None:
+        stmt = select(Item).where(Item.image_key == image_key)
+        return self.db.scalar(stmt)
+
     def list_all(
         self,
         *,
