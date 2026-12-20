@@ -28,6 +28,9 @@ services:
 
   backend:
     build: ./backend
+    environment:
+      ITEM_IMAGES_DIR: ${ITEM_IMAGES_DIR:-/var/lib/gearshare/item-images}
+      PUBLIC_MEDIA_BASE_URL: ${PUBLIC_MEDIA_BASE_URL:-http://localhost:8000}
     env_file: .env
     depends_on:
       migrate:
@@ -36,6 +39,7 @@ services:
       - "8000:8000"
     volumes:
       - ./backend:/code
+      - item-images:/var/lib/gearshare/item-images
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
   frontend:
@@ -53,3 +57,4 @@ services:
 
 volumes:
   pgdata:
+  item-images:

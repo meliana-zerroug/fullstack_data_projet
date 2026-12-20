@@ -6,13 +6,17 @@ from app.core.exceptions import (
     ConflitReservation,
     DomainError,
     EmailDejaUtilise,
+    FichierImageInvalide,
+    FichierImageTropVolumineux,
     RessourceIntrouvable,
+    StockageImageIndisponible,
 )
 
-from app.routers import avis, auth, items, reservations
+from app.routers import avis, auth, items, media, reservations
 
 app = FastAPI(title="GearShare API", version="0.2.0")
 app.include_router(items.router)
+app.include_router(media.router)
 app.include_router(reservations.router)
 app.include_router(avis.router)
 app.include_router(auth.router)
@@ -22,6 +26,9 @@ STATUS_PAR_EXCEPTION: dict[type[DomainError], int] = {
     ConflitReservation: 409,
     EmailDejaUtilise: 409,
     AccesRefuse: 403,
+    FichierImageInvalide: 422,
+    FichierImageTropVolumineux: 413,
+    StockageImageIndisponible: 503,
 }
 
 

@@ -35,6 +35,28 @@ table {
   border-collapse: collapse;
 }
 
+.image-item {
+  display: block;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #f3f4f6;
+}
+
+.image-item-liste {
+  width: 6rem;
+  height: 4.5rem;
+}
+
+.image-item-detail {
+  width: min(100%, 32rem);
+  max-height: 24rem;
+  margin-bottom: 1rem;
+}
+
+.gestion-image {
+  margin: 1.5rem 0;
+}
+
 th, td {
   padding: 0.5rem;
   border-bottom: 1px solid var(--couleur-bordure);

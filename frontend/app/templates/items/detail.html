@@ -4,6 +4,7 @@
 
 {% block content %}
 <h1>{{ item.titre }}</h1>
+<img class="image-item image-item-detail" src="{{ item.image_url }}" alt="{{ item.titre }}">
 
 {# --- Messages --- #}
 {% if request.query_params.get("reservation") == "ok" %}
@@ -42,6 +43,22 @@
   {% else %}
     <p>Aucun avis pour ce prêteur.</p>
   {% endif %}
+{% endif %}
+
+{% if est_proprietaire %}
+  <section class="gestion-image">
+    <h2>Image de l'objet</h2>
+    <form method="post" action="/items/{{ item.id }}/image" enctype="multipart/form-data">
+      <label for="image">Ajouter ou remplacer l'image (JPEG, PNG ou WebP; 5 Mio maximum)</label>
+      <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+      <button type="submit">Enregistrer l'image</button>
+    </form>
+    {% if item.has_image %}
+      <form method="post" action="/items/{{ item.id }}/image/remove">
+        <button type="submit">Retirer l'image</button>
+      </form>
+    {% endif %}
+  </section>
 {% endif %}
 
 {# --- Réservations --- #}
