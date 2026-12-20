@@ -20,6 +20,8 @@ class ItemRepository:
         disponible: bool | None = None,
     ) -> list[Item]:
         stmt = select(Item).options(selectinload(Item.owner))
+        if q is not None:
+            q = q.strip()
         if q:
             stmt = stmt.where(Item.titre.ilike(f"%{q}%"))
         if disponible is not None:

@@ -7,6 +7,15 @@
 
 <p><a href="/items/new">Proposer un objet</a></p>
 
+<form method="get" action="/items">
+  <div>
+    <label for="q">Nom de l'objet</label>
+    <input type="text" id="q" name="q"
+           value="{{ q if q is not none else '' }}">
+  </div>
+  <button type="submit">Rechercher</button>
+</form>
+
 {% if items %}
   <table>
     <thead>
@@ -23,6 +32,10 @@
     </tbody>
   </table>
 {% else %}
-  <p>Aucun objet pour le moment.</p>
+  {% if recherche_active %}
+    <p>Aucun objet ne correspond à cette recherche.</p>
+  {% else %}
+    <p>Aucun objet pour le moment.</p>
+  {% endif %}
 {% endif %}
 {% endblock %}
