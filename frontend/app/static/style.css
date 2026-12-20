@@ -15,7 +15,7 @@ body {
 
 main {
   max-width: 960px;
-  margin: 0;      /* centre le contenu */
+  margin: 0 auto;      /* centre le contenu */
   padding: 1rem;
 }
 
@@ -53,7 +53,10 @@ nav li:hover {
   background: var(--couleur-secondaire)
 }
 
-
+h1{
+  margin: 0;
+  text-align: center;
+}
 
 table {
   width: 100%;
@@ -73,9 +76,11 @@ table {
 }
 
 .image-item-detail {
+  justify-self: center;
   width: min(100%, 32rem);
   max-height: 24rem;
   margin-bottom: 1rem;
+  border: 1px solid var(--couleur-bordure);
 }
 
 .gestion-image {
@@ -94,16 +99,41 @@ form {
   border-radius: 8px;
   padding: 1rem;
   gap: 0.5rem;
-  max-width: 400px;
+}
+
+.deconnexion {
+  font-size: 0.95rem;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+.no-border-form {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.border {
+  border: 3px solid var(--couleur-bordure);
+  border-radius: 8px;
+  padding: 1rem;
+  gap: 0.5rem;
 }
 
 button {
   padding: 0.5rem 1rem;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--couleur-principale);
   color: white;
   cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+button:hover {
+  background: var(--couleur-secondaire);
 }
 
 .alerte        { padding: 0.75rem; border-radius: 4px; }
