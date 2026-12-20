@@ -257,3 +257,23 @@ def test_profil_ac_02_5_api_refuse_nouveau_identique(
 
     assert response.status_code == 422
     assert verify_password("ancien-mot-de-passe", alice.password_hash)
+
+def test_profil_securite_refuse_id_dans_le_corps(
+    client_alice: TestClient, alice: User, bob: User
+) -> None:
+    response = client_alice.patch(
+        "/auth/me", json={"display_name": "Pirate", "id": bob.id}
+    )
+    assert response.status_code == 422
+    assert alice.display_name == "Alice"
+    assert bob.display_name == "Bob"
+
+    response = client_alice.put(
+        "/auth/me/password",
+        json={
+            "current_password": "x",
+            "new_password": "nouveau-mot-de-passe",
+            "user_id": bob.id,
+        },
+    )
+    assert response.status_code == 422

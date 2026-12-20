@@ -8,11 +8,11 @@
 Un utilisateur connecté peut :
 - changer son nom affiché ;
 - changer son mot de passe en donnant son ancien mot de passe.
-Pose-moi tes questions une par une avant d'écrire la fiche dans docs/features/profil/fiche.md. " 
+Pose-moi tes questions une par une avant d'écrire la fiche dans docs/features/profil/fiche.md. "
 
 - **Ce que l'agent a fait** :
 
-Voici les questions qu'il m a posé 
+Voici les questions qu'il m a posé
   -Quel problème concret cette fonctionnalité doit-elle résoudre pour les utilisateurs ? (Par exemple : nom affiché incorrect ou besoin de remplacer un mot de passe connu/oublié.)
 
   -Quels utilisateurs sont concernés et dans quelles conditions peuvent-ils modifier le profil ou le mot de passe ?
@@ -42,7 +42,7 @@ Voici les questions qu'il m a posé
 - **Prompt** : " Rédige le plan d'implémentation de la fiche docs/features/profil/fiche.md,
 en suivant le template docs/templates/plan-implementation.md.
 Nomme les tests test_profil_ac_<story>_<critère>_<description>.
-Il n'y a pas d'infrastructure de tests frontend : vérifie le frontend par une recette manuelle. " 
+Il n'y a pas d'infrastructure de tests frontend : vérifie le frontend par une recette manuelle. "
 
 - **Ce qu'il a bien fait** :
   - Avant d'écrire le plan, il a vu que la fiche promettait un nom visible sur les
@@ -54,7 +54,7 @@ Il n'y a pas d'infrastructure de tests frontend : vérifie le frontend par une r
   - Il vérifie le nouveau nom à deux endroits : /auth/me et le champ owner d'une annonce.
 
 - **Ce que j'ai corrigé** :
-  
+
   - Le planificateur est en lecture seule donc il n'a pas pu corriger la fiche. Je l'ai
     corrigée moi-même (nom visible sur les annonces, affichage des avis hors périmètre).
   - Un ancien mot de passe faux renvoie 403, et le frontend transforme tout 403 en
@@ -132,4 +132,26 @@ Attention :
     reconnaissait pas. J'ai ajouté la reconnaissance du message.
 
 ### Revue
+
+- **Prompt** : "Relis la branche feature/profil par rapport à main, avec la fiche
+  docs/features/profil/fiche.md et le plan docs/features/profil/plan.md."
+
+- **Résultat** : 8 défauts signalés, dont un seul sur le code. 142 tests passés.
+
+- **Défauts corrigés** :
+  - Aucun test ne vérifiait qu'un id envoyé dans la requête est refusé. Je l'avais
+    vérifié à la main à l'étape 2 dans le navigateur. J'ai donc
+    ajouté un test, Alice essaie de renommer Bob en envoyant son id, la requête est
+    refusée (422) et aucun nom ne change. 143 tests passés.
+  - Espaces en fin de ligne dans ce document.
+
+- **Défauts ignorés** :
+  - « utilisation-agent.md hors du plan » -> c'est voulu.
+  - « Espace en fin de ligne dans plan.md, ligne 3 » : ce sont les deux espaces qui
+    créent un retour à la ligne en Markdown.
+
+- **Ce que le relecteur n'a pas pu voir** :
+  - Le message du mot de passe identique s'affichait mal sur la page (« Les
+    informations fournies sont invalides. »). Je l'avais trouvé et corrigé à
+    l'étape 3, en testant directement sur la page.
 
