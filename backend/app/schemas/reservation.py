@@ -33,3 +33,25 @@ class ReservationRead(BaseModel):
     date_debut: date
     date_fin: date
     statut: Literal["active", "annulee", "terminee"]
+
+
+class HistoriqueReservationItemRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    titre: str
+
+
+class HistoriqueReservationRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    item_id: int
+    item: HistoriqueReservationItemRead
+    date_debut: date
+    date_fin: date
+    statut: Literal["active", "annulee", "terminee"]
+
+
+class HistoriqueRead(BaseModel):
+    emprunts: list[HistoriqueReservationRead]
+    prets: list[HistoriqueReservationRead]

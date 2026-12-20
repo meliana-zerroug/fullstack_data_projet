@@ -7,14 +7,37 @@
 
 <p><a href="/items/new">Proposer un objet</a></p>
 
+<form method="get" action="/items">
+  <div>
+    <label for="tarif_min">Tarif minimum par jour (€)</label>
+    <input type="text" inputmode="decimal" id="tarif_min" name="tarif_min"
+           value="{{ tarif_min if tarif_min is not none else '' }}">
+  </div>
+  <div>
+    <label for="tarif_max">Tarif maximum par jour (€)</label>
+    <input type="text" inputmode="decimal" id="tarif_max" name="tarif_max"
+           value="{{ tarif_max if tarif_max is not none else '' }}">
+  </div>
+  <button type="submit">Filtrer</button>
+</form>
+
+{% if erreurs %}
+  <div role="alert">
+    {% for erreur in erreurs %}
+      <p>{{ erreur }}</p>
+    {% endfor %}
+  </div>
+{% endif %}
+
 {% if items %}
   <table>
     <thead>
-      <tr><th>Objet</th><th>Tarif / jour</th><th>Statut</th></tr>
+      <tr><th>Image</th><th>Objet</th><th>Tarif / jour</th><th>Statut</th></tr>
     </thead>
     <tbody>
       {% for item in items %}
         <tr>
+          <td><img class="image-item image-item-liste" src="{{ item.image_url }}" alt="{{ item.titre }}" loading="lazy"></td>
           <td><a href="/items/{{ item.id }}">{{ item.titre }}</a></td>
           <td>{{ item.tarif_jour }} €</td>
           <td>{{ "Disponible" if item.disponible else "Indisponible" }}</td>
@@ -23,6 +46,12 @@
     </tbody>
   </table>
 {% else %}
-  <p>Aucun objet pour le moment.</p>
+  {% if not erreurs %}
+    {% if filtre_actif %}
+      <p>Aucun objet ne correspond à ces critères.</p>
+    {% else %}
+      <p>Aucun objet pour le moment.</p>
+    {% endif %}
+  {% endif %}
 {% endif %}
 {% endblock %}

@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -11,6 +13,10 @@ class ItemRepository:
     def get(self, item_id: int) -> Item | None:
         return self.db.get(Item, item_id)
 
+    def get_by_image_key(self, image_key: str) -> Item | None:
+        stmt = select(Item).where(Item.image_key == image_key)
+        return self.db.scalar(stmt)
+
     def list_all(
         self,
         *,
@@ -18,12 +24,18 @@ class ItemRepository:
         limit: int = 20,
         q: str | None = None,
         disponible: bool | None = None,
+        tarif_min: Decimal | None = None,
+        tarif_max: Decimal | None = None,
     ) -> list[Item]:
         stmt = select(Item).options(selectinload(Item.owner))
         if q:
             stmt = stmt.where(Item.titre.ilike(f"%{q}%"))
         if disponible is not None:
             stmt = stmt.where(Item.disponible == disponible)
+        if tarif_min is not None:
+            stmt = stmt.where(Item.tarif_jour >= tarif_min)
+        if tarif_max is not None:
+            stmt = stmt.where(Item.tarif_jour <= tarif_max)
         stmt = stmt.order_by(Item.id).offset(skip).limit(limit)
         return list(self.db.scalars(stmt))
 
